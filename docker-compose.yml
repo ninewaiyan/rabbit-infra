@@ -1,0 +1,28 @@
+version: "3.8"
+
+services:
+
+  backend:
+    build: ../Rabbit_backend
+    container_name: rabbit-backend
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: ../Rabbit_frontend
+    container_name: rabbit-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+  db:
+    image: mongo:latest
+    container_name: rabbit-db
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
